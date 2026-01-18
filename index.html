@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF結合ツール</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- PDF処理ライブラリ (ローカル版) -->
+    <script src="pdf-lib.min.js"></script>
+    <script src="download.min.js"></script>
+    <!-- 並び替えライブラリ (ローカル版) -->
+    <script src="Sortable.min.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>📑 PDF 結合ツール</h1>
+            <p>複数のPDFファイルをまとめて一つにします。<br>ファイルをドラッグして順番を入れ替えられます。</p>
+        </header>
+
+        <div id="drop-zone" class="drop-zone">
+            <div class="icon">📂</div>
+            <p>ここにPDFファイルをドラッグ＆ドロップ<br>または <span class="browse-btn">クリックして選択</span></p>
+            <input type="file" id="file-input" multiple accept="application/pdf" hidden>
+        </div>
+
+        <div id="file-list" class="file-list">
+            <!-- ファイルがここに追加されます -->
+        </div>
+
+        <div class="actions">
+            <button id="merge-btn" class="btn-primary" disabled>PDFを結合してダウンロード ⇩</button>
+            <button id="clear-btn" class="btn-secondary" disabled>クリア</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
